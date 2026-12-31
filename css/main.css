@@ -1,49 +1,257 @@
-html, body{
-  margin: 0px;
-  padding: 0px;
-  text-align: center;
+:root {
+  --green: darkgreen;
+  --green-deep: #06300f;
+  --green-pale: #b9dcb4;
+  --green-light: #e6efe4;
+  --text: #1f2a20;
+  --text-soft: #526054;
+  --line: #c5d3c3;
+  --side: clamp(24px, 6vw, 96px); /* margen lateral de cada sección */
 }
 
-#page-title{
-  color: darkgreen;
-  margin: 1px;
-  font-family: 'Merryweather Sans', sans-serif;
-  font-size: 30px;
-  padding: 1px;
+* {
+  box-sizing: border-box;
 }
 
-#description-mc{
-  font-family: Helvetica;
+html {
+  scroll-behavior: smooth;
 }
 
-hr{
-  margin-left: 60px;
-  margin-right: 60px;
+body {
+  margin: 0;
+  color: var(--text);
+  background-color: white;
+  font-family: 'Merriweather Sans', Helvetica, Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.7;
 }
 
-#description-mc{
-  margin-top: 2px;
-  font-size: 28px;
+/* Un elemento con display propio ignoraría el atributo hidden */
+[hidden] {
+  display: none !important;
 }
 
-#image{
-  height: auto;
-  max-width: 150px;
+h1,
+h2 {
+  color: var(--green);
+  line-height: 1.15;
+}
+
+h2 {
+  max-width: 13em;
+  margin: 0;
+  font-size: clamp(30px, 4vw, 48px);
+  letter-spacing: -0.02em;
+}
+
+/* Cabecera */
+
+#page-header {
+  display: grid;
+  grid-template-columns: 1fr;
+  color: white;
+  background-color: var(--green-deep);
+}
+
+#page-title {
+  padding: 56px var(--side) 40px;
+}
+
+#title {
+  margin: 0 0 24px;
+  color: white;
+  font-size: clamp(56px, 11vw, 150px);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+#description-mc {
+  max-width: 24em;
+  margin: 0 0 16px;
+  font-size: clamp(18px, 2vw, 23px);
+  line-height: 1.5;
+}
+
+#life-dates {
+  margin: 0;
+  color: var(--green-pale);
+}
+
+#img-div {
+  position: relative;
+  margin: 0;
+}
+
+#image {
   display: block;
-  margin-left: auto;
-  margin-right: auto;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+#img-caption {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: 8px 16px;
+  background-color: var(--green-deep);
+  font-size: 14px;
+}
+
+/* Texto */
+
+#tribute-info {
+  display: grid;
+  gap: 32px;
+  padding: 72px var(--side);
+  background-color: var(--green-light);
+}
+
+#legacy-text {
+  max-width: 620px;
+}
+
+#legacy-text p {
+  margin: 0 0 20px;
+}
+
+#legacy-text p:last-child {
+  margin-bottom: 0;
+}
+
+/* Línea de tiempo */
+
+#timeline {
+  display: grid;
+  gap: 24px;
+  padding: 72px var(--side);
+}
+
+#filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+button {
+  padding: 8px 16px;
+  color: var(--green);
+  background-color: white;
+  border: 1px solid var(--green);
   border-radius: 10px;
+  transition: background-color 0.2s;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
 }
 
-#tribute-info{
-  padding: 20px;
-  font-family: Helvetica;
-  padding-left: 30%;
-  padding-right: 30%;
+button:hover {
+  background-color: var(--green-light);
 }
 
-footer{
-  background-color: lightgray;
-  font-size: 16px;
-  padding: 2px;
+button[aria-pressed="true"] {
+  color: white;
+  background-color: var(--green);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
+
+#timeline-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#timeline-list li {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 16px;
+  align-items: baseline;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+#timeline-list p {
+  margin: 0;
+}
+
+.year {
+  color: var(--green);
+  font-size: clamp(22px, 3vw, 36px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Pie de página */
+
+#know-more {
+  padding: 40px var(--side) 88px; /* espacio para el botón "Volver arriba" */
+  color: white;
+  background-color: var(--green-deep);
+}
+
+#tribute-link {
+  color: white;
+}
+
+#back-to-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+}
+
+/* Tableta */
+@media (min-width: 700px) {
+  #page-header {
+    grid-template-columns: 1fr 42%;
+  }
+
+  #page-title {
+    align-self: end;
+    padding-bottom: 64px;
+  }
+
+  #timeline-list li {
+    grid-template-columns: 120px 1fr;
+  }
+}
+
+/* Escritorio */
+@media (min-width: 1000px) {
+  #img-div {
+    height: min(100vh, 860px);
+  }
+
+  #image {
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+  }
+
+  #tribute-info,
+  #timeline {
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    padding-top: 112px;
+    padding-bottom: 112px;
+  }
+
+  /* El título y los filtros quedan a la vista al bajar por la lista */
+  #timeline-intro {
+    position: sticky;
+    top: 48px;
+    align-self: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

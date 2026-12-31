@@ -1,53 +1,113 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="es">
 
-<div id="main">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tributo a Marie Curie, la física y química pionera en el estudio de la radiactividad.">
+  <title>Tributo a Marie Curie</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather+Sans:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/main.css">
+  <script src="js/main.js" defer></script>
+</head>
 
-  <head>
-    <style>
-    @import url('https://fonts.googleapis.com/css2?family=Merriweather+Sans&display=swap');
-    </style>
-    <script src="https://cdn.freecodecamp.org/testable-projects-fcc/v1/bundle.js"> </script>
-    <link rel="stylesheet" href="css/main.css">
-    <meta charset="utf-8">
-    <title id="title">Marie Curie Tribute Page</title>
-  </head>
+<body>
 
-  <body>
+  <main id="main">
 
-  <section id="page-title">
-    <h1><b>Marie Curie</b></h1>
-      <p id="description-mc">Physicist and chemist who conducted pioneering research on radioactivity.</p>
-  </section>
+    <header id="page-header">
+      <div id="page-title">
+        <h1 id="title">Marie Curie</h1>
+        <p id="description-mc">Física y química, pionera en el estudio de la radiactividad.</p>
+        <p id="life-dates">Varsovia, 1867 – Passy, 1934</p>
+      </div>
 
-  <hr>
-  <br>
-  <br>
+      <figure id="img-div">
+        <img id="image" src="images/MarieCP.jpg" width="609" height="894" alt="Retrato en blanco y negro de Marie Curie con un vestido oscuro, mirando a la cámara">
+        <figcaption id="img-caption">Retrato de Marie Curie</figcaption>
+      </figure>
+    </header>
 
-  <div id="img-div">
-    <img id="image" src="images/MarieCP.jpg" >
-    <p id="img-caption">Portrait of Marie Curie</p>
-  </div>
+    <section id="tribute-info">
+      <h2>La única persona con premios Nobel en dos ciencias</h2>
+      <div id="legacy-text">
+        <p>Marie Curie fue la primera mujer en ganar un Premio Nobel y la primera persona en ganarlo dos veces:
+          primero en Física y después en Química. En 1906 fue también la primera mujer en ocupar una plaza de
+          profesora en la Universidad de París.</p>
+        <p>La fama no la protegió de los prejuicios. Cuando se presentó a la Academia de Ciencias de Francia en 1911,
+          parte de la prensa la atacó por ser extranjera y por ser mujer, y perdió la votación por muy poco.
+          Ese mismo año ganó su segundo Nobel.</p>
+        <p>Ella y Pierre Curie decidieron no patentar su método para aislar el radio, para que otros científicos
+          pudieran usarlo libremente.</p>
+      </div>
+    </section>
 
-  <section id="tribute-info">
-    <p>As the first of the Curie family legacy of five Nobel Prizes, she was the first woman to win a Nobel Prize,
-      the first and the only woman to win the Nobel Prize twice, and the only person to win the Nobel Prize in two scientific fields.
-      She was the first woman to become a professor at the University of Paris in 1906.
-    <br>
-    <br>
-    Despite Curie's fame as a scientist working for France, the public's attitude tended toward xenophobia—the same that had led to the Dreyfus
-    affair—which also fuelled false speculation that Curie was Jewish. During the French Academy of Sciences elections, she was vilified
-    by the right-wing press as a foreigner and atheist. Her daughter later remarked on the French press' hypocrisy in portraying Curie as an
-    unworthy foreigner when she was nominated for a French honour, but portraying her as a French heroine when she received foreign honours such
-    as her Nobel Prizes.</p>
-  </section>
+    <section id="timeline">
+      <div id="timeline-intro">
+        <h2>Su vida, año a año</h2>
+
+        <!-- js/main.js muestra los filtros, porque necesitan JavaScript -->
+        <div id="filters" role="group" aria-label="Filtrar la línea de tiempo" hidden>
+          <button type="button" data-filter="all" aria-pressed="true">Todo</button>
+          <button type="button" data-filter="life" aria-pressed="false">Vida</button>
+          <button type="button" data-filter="science" aria-pressed="false">Ciencia</button>
+          <button type="button" data-filter="award" aria-pressed="false">Premios</button>
+        </div>
+      </div>
+
+      <ol id="timeline-list">
+        <li data-category="life">
+          <span class="year">1867</span>
+          <p>Nace en Varsovia el 7 de noviembre, con el nombre de Maria Skłodowska.</p>
+        </li>
+        <li data-category="life">
+          <span class="year">1891</span>
+          <p>Se muda a París para estudiar en la Sorbona, donde se licencia en Física y en Matemáticas.</p>
+        </li>
+        <li data-category="life">
+          <span class="year">1895</span>
+          <p>Se casa con el físico Pierre Curie, que será también su compañero de investigación.</p>
+        </li>
+        <li data-category="science">
+          <span class="year">1898</span>
+          <p>Anuncia con Pierre el descubrimiento de dos elementos nuevos: el polonio, llamado así por Polonia, y el radio.</p>
+        </li>
+        <li data-category="award">
+          <span class="year">1903</span>
+          <p>Gana el Premio Nobel de Física, compartido con Pierre Curie y Henri Becquerel, por sus trabajos sobre la radiación.</p>
+        </li>
+        <li data-category="life">
+          <span class="year">1906</span>
+          <p>Pierre muere atropellado por un carruaje. Ella asume su puesto de profesor en la Universidad de París.</p>
+        </li>
+        <li data-category="award">
+          <span class="year">1911</span>
+          <p>Gana el Premio Nobel de Química por descubrir el polonio y el radio y por aislar este último.</p>
+        </li>
+        <li data-category="science">
+          <span class="year">1914</span>
+          <p>Organiza unidades móviles de rayos X para ayudar a los cirujanos a atender a los heridos de la Primera Guerra Mundial.</p>
+        </li>
+        <li data-category="life">
+          <span class="year">1934</span>
+          <p>Muere el 4 de julio de anemia aplásica, causada probablemente por su larga exposición a la radiación.</p>
+        </li>
+        <li data-category="award">
+          <span class="year">1995</span>
+          <p>Sus restos se trasladan al Panteón de París. Es la primera mujer que recibe ese honor por méritos propios.</p>
+        </li>
+      </ol>
+    </section>
+
+  </main>
 
   <footer id="know-more">
-    <p>To know more about Marie Curie go to this <a target="_blank" id="tribute-link" href="https://en.wikipedia.org/wiki/Marie_Curie"> Wikipedia article.</a></p>
+    <p>Para saber más sobre Marie Curie, lee este
+      <a id="tribute-link" href="https://es.wikipedia.org/wiki/Marie_Curie" target="_blank" rel="noopener">artículo de Wikipedia</a>.</p>
   </footer>
 
-</body>
+  <button type="button" id="back-to-top" hidden>Volver arriba</button>
 
-</div>
+</body>
 
 </html>
